@@ -5,7 +5,7 @@ export const site = {
   shortName: "MyHealth",
   group: "Impilo Yami Medical Group (Pty) Ltd",
   tagline: "Your Health. Our Priority.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://myhealth-medical-centre.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://myhealth-umber.vercel.app").replace(/\/$/, ""),
   description:
     "MyHealth Medical Centre & Clinic in Pietermaritzburg, led by Dr. Mehmood Badat — general and family medicine, advanced generalist internal medicine, IV drip lounge and emergency medical assistance.",
 
