@@ -37,7 +37,7 @@ export default function HomePage() {
 
       {/* Quick access */}
       <section aria-label="Quick contact options" className="border-y border-line bg-paper">
-        <div className="container-x grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
+        <div className="container-x grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {[
             { href: `tel:${site.phones[0].tel}`, Icon: Phone, title: "Call the practice", text: site.phones[0].display, ext: false },
             { href: whatsappLink(), Icon: MessageCircle, title: "WhatsApp", text: site.whatsapp.display, ext: true },
@@ -48,14 +48,14 @@ export default function HomePage() {
               key={title}
               href={href}
               {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group flex items-center gap-4 px-2 py-6 sm:px-6"
+              className="group flex items-center gap-4 px-1 py-4 sm:px-6 sm:py-6"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-orange shadow-card transition group-hover:bg-orange group-hover:text-white">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="min-w-0">
                 <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">{title}</span>
-                <span className="block truncate font-display text-[15px] font-bold">{text}</span>
+                <span className="block font-display text-[15px] font-bold">{text}</span>
               </span>
             </a>
           ))}

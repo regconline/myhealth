@@ -65,7 +65,7 @@ export function Header() {
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-6">
           <Link href="/" aria-label="MyHealth Medical Centre — home" className="shrink-0">
-            <Logo width={168} />
+            <span className="block w-[132px] sm:w-[168px] [&_img]:!w-full"><Logo width={168} /></span>
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -101,8 +101,8 @@ export function Header() {
             >
               <Phone className="h-4 w-4" />
             </a>
-            <Link href="/book-now" className="btn-primary !px-5 uppercase tracking-wide">
-              <CalendarCheck className="h-4 w-4" aria-hidden />
+            <Link href="/book-now" className="btn-primary whitespace-nowrap !px-4 uppercase tracking-wide sm:!px-5">
+              <CalendarCheck className="hidden h-4 w-4 sm:block" aria-hidden />
               <span>Book Now</span>
             </Link>
             <button
