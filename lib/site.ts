@@ -59,6 +59,18 @@ export const site = {
     photo: "" as string,
   },
 
+  // Second practitioner at the practice.
+  gp: {
+    name: "Dr. Aman Mahdoo",
+    title: "General Practitioner",
+    qualification: "Bachelor of Medicine and Surgery — Shandong University (2014–2020)",
+    experience: "Experience with the South African Department of Health",
+    phone: { display: "081 709 0796", tel: "+27817090796" },
+    whatsapp: { display: "072 853 8585", number: "27728538585" },
+    // Drop the photograph into /public/images/dr-aman-mahdoo.jpg and set this path.
+    photo: "" as string,
+  },
+
   navitas: {
     portalUrl: process.env.NEXT_PUBLIC_NAVITAS_PORTAL_URL || "https://www.navitas.co.za/",
     registerUrl: process.env.NEXT_PUBLIC_NAVITAS_REGISTER_URL || "",

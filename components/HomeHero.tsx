@@ -54,7 +54,7 @@ export function HomeHero() {
           >
             MyHealth Medical Centre &amp; Clinic is a doctor-led practice in central Pietermaritzburg offering general and family
             medicine, advanced generalist internal medicine, an IV Drip Lounge and emergency medical assistance — under the care of{" "}
-            {site.doctor.name}.
+            {site.doctor.name} and {site.gp.name}.
           </motion.p>
 
           <motion.div

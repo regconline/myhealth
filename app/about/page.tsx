@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass, Eye, GraduationCap, HeartHandshake, Hospital, ShieldCheck, Target, Users } from "lucide-react";
+import { ArrowRight, Compass, MessageCircle, Phone, Eye, GraduationCap, HeartHandshake, Hospital, ShieldCheck, Target, Users } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { DoctorPhoto } from "@/components/DoctorPhoto";
+import { DoctorPhoto, GpPhoto } from "@/components/DoctorPhoto";
 import { images, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us & Dr Mehmood Badat",
+  title: "About Us & Our Doctors",
   description:
-    "About MyHealth Medical Centre & Clinic, a division of Impilo Yami Medical Group in Pietermaritzburg, and its lead doctor, Dr Mehmood Badat — Advanced Generalist Internist and Family Practitioner.",
+    "About MyHealth Medical Centre & Clinic, a division of Impilo Yami Medical Group in Pietermaritzburg, led by Dr Mehmood Badat (Advanced Generalist Internist and Family Practitioner) with general practitioner Dr Aman Mahdoo.",
   alternates: { canonical: "/about" },
 };
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
                 coordination of emergency and critical care.
               </p>
               <p>
-                Led by {site.doctor.name}, the practice serves individuals and families from its rooms on the corner of Hoosen
+                Led by {site.doctor.name}, together with general practitioner {site.gp.name}, the practice serves individuals and families from its rooms on the corner of Hoosen
                 Haffajee and Strannack Streets, and supports patients through hospital admission, transfer and recovery when needed.
               </p>
             </div>
@@ -129,7 +129,7 @@ export default function AboutPage() {
       <section id="doctor" className="scroll-mt-24 bg-ink py-24 text-white">
         <div className="container-x">
           <Reveal className="mb-14 max-w-2xl">
-            <span className="eyebrow !text-green">Meet our doctor</span>
+            <span className="eyebrow !text-green">Meet our doctors</span>
             <h2 className="mt-4 text-3xl font-extrabold !text-white md:text-[46px]">{site.doctor.name}</h2>
             <p className="mt-3 font-display text-lg font-semibold text-orange">Advanced Generalist Internist · Family Practitioner</p>
           </Reveal>
@@ -198,6 +198,75 @@ export default function AboutPage() {
                   View services <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+      {/* Dr Aman Mahdoo */}
+      <section id="dr-mahdoo" className="scroll-mt-24 bg-paper py-24">
+        <div className="container-x">
+          <Reveal className="mb-14 max-w-2xl">
+            <span className="eyebrow">General practitioner</span>
+            <h2 className="mt-4 text-3xl font-extrabold md:text-[46px]">{site.gp.name}</h2>
+            <p className="mt-3 font-display text-lg font-semibold text-orange-ink">{site.gp.title} · Pietermaritzburg</p>
+          </Reveal>
+          <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+            <Reveal delay={0.1} className="order-2 space-y-8 lg:order-1">
+              <div>
+                <h3 className="flex items-center gap-2 text-lg font-bold">
+                  <span className="h-2 w-2 rounded-full bg-green" /> Biography
+                </h3>
+                <p className="mt-3 text-[17px] leading-8 text-ink-2">
+                  {site.gp.name} is a general practitioner at MyHealth Medical Centre &amp; Clinic, part of Impilo Yami Medical
+                  Group. He works alongside {site.doctor.name}, providing general consultations, check-ups and ongoing primary care
+                  for patients in Pietermaritzburg. He has experience with the South African Department of Health.
+                </p>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {[
+                  { k: "Qualification", v: "Bachelor of Medicine and Surgery" },
+                  { k: "University", v: "Shandong University (2014–2020)" },
+                ].map((d) => (
+                  <div key={d.k} className="rounded-2xl border border-line bg-white p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{d.k}</p>
+                    <p className="mt-1.5 font-display text-lg font-bold">{d.v}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <h3 className="flex items-center gap-2 text-lg font-bold">
+                  <span className="h-2 w-2 rounded-full bg-orange" /> Professional information
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {["General Practitioner", site.gp.experience, "Practises at MyHealth Medical Centre, Pietermaritzburg"].map((t) => (
+                    <li key={t} className="flex items-start gap-3 text-[16px] text-ink-2">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-green" /> {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link href="/book-now" className="btn-primary">
+                  Book with Dr. Mahdoo
+                </Link>
+                <a href={`tel:${site.gp.phone.tel}`} className="btn-outline">
+                  <Phone className="h-4 w-4" aria-hidden /> {site.gp.phone.display}
+                </a>
+                <a
+                  href={`https://wa.me/${site.gp.whatsapp.number}?text=${encodeURIComponent("Hello Dr. Mahdoo, I would like to make an enquiry at MyHealth Medical Centre.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp {site.gp.whatsapp.display}
+                </a>
+              </div>
+            </Reveal>
+            <Reveal className="order-1 lg:order-2">
+              <GpPhoto className="mx-auto max-w-[420px] shadow-lift" />
             </Reveal>
           </div>
         </div>

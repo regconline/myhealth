@@ -20,7 +20,7 @@ export function Footer() {
           <Logo variant="dark" width={190} />
           <p className="mt-3 text-xs uppercase tracking-[0.14em] text-white/50">A division of {site.group}</p>
           <p className="mt-5 max-w-sm text-[15px] leading-7">
-            Comprehensive general, family and internal medicine in Pietermaritzburg, led by {site.doctor.name}.
+            Comprehensive general, family and internal medicine in Pietermaritzburg, led by {site.doctor.name} with {site.gp.name}.
           </p>
           <p className="mt-4 text-sm text-white/60">
             MP No: {site.doctor.mp} &nbsp;|&nbsp; PR No: {site.doctor.pr}

@@ -19,7 +19,7 @@ import {
 import { HomeHero } from "@/components/HomeHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { DoctorPhoto } from "@/components/DoctorPhoto";
+import { DoctorPhoto, GpPhoto } from "@/components/DoctorPhoto";
 import { PostCard } from "@/components/PostCard";
 import { ContactForm } from "@/components/ContactForm";
 import { ContactDetails, MapEmbed } from "@/components/ContactPanel";
@@ -105,7 +105,7 @@ export default function HomePage() {
             <DoctorPhoto className="mx-auto max-w-[420px] shadow-lift" />
           </Reveal>
           <Reveal delay={0.1}>
-            <span className="eyebrow">Meet your doctor</span>
+            <span className="eyebrow">Meet our doctors</span>
             <h2 className="mt-4 text-3xl font-extrabold md:text-[42px]">{site.doctor.name}</h2>
             <p className="mt-3 font-display text-lg font-semibold text-orange-ink">
               Advanced Generalist Internist · Family Practitioner
@@ -130,6 +130,35 @@ export default function HomePage() {
             <Link href="/about#doctor" className="mt-8 inline-flex items-center gap-2 font-semibold text-ink hover:text-orange-ink">
               View full profile <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
+          </Reveal>
+        </div>
+
+        <div className="container-x mt-20 grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+          <Reveal delay={0.1} className="order-2 lg:order-1">
+            <h2 className="text-3xl font-extrabold md:text-[42px]">{site.gp.name}</h2>
+            <p className="mt-3 font-display text-lg font-semibold text-orange-ink">{site.gp.title}</p>
+            <p className="mt-5 text-lg leading-8 text-ink-2">
+              Dr. Mahdoo is a general practitioner at MyHealth Medical Centre, seeing patients alongside Dr. Badat for everyday
+              consultations, check-ups and ongoing care. He has experience with the South African Department of Health.
+            </p>
+            <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[
+                { k: "Qualification", v: "Bachelor of Medicine & Surgery" },
+                { k: "University", v: "Shandong University" },
+                { k: "Experience", v: "SA Department of Health" },
+              ].map((d) => (
+                <div key={d.k} className="rounded-2xl border border-line bg-white p-5">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{d.k}</dt>
+                  <dd className="mt-1.5 font-display text-[15px] font-bold leading-snug">{d.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/about#dr-mahdoo" className="mt-8 inline-flex items-center gap-2 font-semibold text-ink hover:text-orange-ink">
+              View full profile <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </Reveal>
+          <Reveal className="order-1 lg:order-2">
+            <GpPhoto className="mx-auto max-w-[420px] shadow-lift" />
           </Reveal>
         </div>
       </section>
@@ -273,7 +302,7 @@ export default function HomePage() {
           <SectionHeading align="center" eyebrow="Why MyHealth" title="Care that stays with you" intro="What patients can expect when they choose MyHealth Medical Centre & Clinic." />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { Icon: Stethoscope, t: "Doctor-led care", d: "You are seen and followed up by a doctor who knows your history." },
+              { Icon: Stethoscope, t: "Doctor-led care", d: "Two doctors — Dr. Badat and Dr. Mahdoo — who get to know you and your history." },
               { Icon: Hospital, t: "Hospital continuity", d: "Admitting rights at major private hospitals mean your doctor stays involved if you are admitted." },
               { Icon: UserRoundCheck, t: "Broad expertise", d: "Family medicine and advanced generalist internal medicine in one practice." },
               { Icon: HeartHandshake, t: "Clear communication", d: "Findings and options are explained in plain language so you can make informed decisions." },

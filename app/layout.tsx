@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "GP Pietermaritzburg",
     "MyHealth Medical Centre",
     "Dr Mehmood Badat",
+    "Dr Aman Mahdoo",
     "medical clinic Pietermaritzburg",
     "IV drip Pietermaritzburg",
     "family doctor KwaZulu-Natal",
@@ -68,11 +69,10 @@ const jsonLd = {
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
   areaServed: ["Pietermaritzburg", "KwaZulu-Natal"],
   medicalSpecialty: ["PrimaryCare", "InternalMedicine", "Emergency"],
-  employee: {
-    "@type": "Physician",
-    name: site.doctor.name,
-    description: site.doctor.titles.join(". "),
-  },
+  employee: [
+    { "@type": "Physician", name: site.doctor.name, description: site.doctor.titles.join(". ") },
+    { "@type": "Physician", name: site.gp.name, description: `${site.gp.title}. ${site.gp.qualification}.` },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
